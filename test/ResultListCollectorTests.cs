@@ -35,6 +35,11 @@ namespace ResultParser.Test
                             @param = @arg,
                             @res = @res OUTPUT;
 
+                        EXEC sp1
+                            @param = @arg,
+                            @res = @res OUTPUT
+                        WITH RESULT SETS NONE;
+
                         SELECT
                             f(x) AS 'p',
                             g(x) AS q,

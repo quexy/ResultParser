@@ -52,6 +52,10 @@ namespace ResultParser
             var executable = node.ExecuteSpecification.ExecutableEntity;
             if (executable is not ExecutableProcedureReference procRef) return;
 
+            var suppressReesults = node.Options.OfType<ResultSetsExecuteOption>()
+                .Any(o => o.ResultSetsOptionKind == ResultSetsOptionKind.None);
+            if (suppressReesults) return;
+
             var name = procRef.ProcedureReference.ProcedureReference.Name.BaseIdentifier.Value;
             var collector = new ResultListCollector(fileProvider);
             fileProvider.ParseProcedure(name).Accept(collector);
